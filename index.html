@@ -1,0 +1,641 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2F5D3A">
+<title>Cotizador de Exportación | Sabores del Ande</title>
+
+<style>
+:root {
+  --verde: #2F5D3A;
+  --verde-oscuro: #23482D;
+  --ambar: #F2A007;
+  --fondo: #F5F7F3;
+  --blanco: #FFFFFF;
+  --texto: #263329;
+  --gris: #788278;
+  --borde: #E2E8DF;
+  --rojo: #B42318;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  padding: 20px 14px 40px;
+}
+
+.container {
+  max-width: 540px;
+  margin: auto;
+}
+
+.header {
+  background: var(--verde);
+  color: white;
+  padding: 25px 22px;
+  border-radius: 18px;
+  margin-bottom: 18px;
+}
+
+.header .tag {
+  color: var(--ambar);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.header h1 {
+  font-size: 25px;
+  margin-bottom: 7px;
+}
+
+.header p {
+  font-size: 13px;
+  opacity: .85;
+  line-height: 1.5;
+}
+
+.card {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 15px;
+  box-shadow: 0 3px 12px rgba(35,72,45,.04);
+}
+
+.section-title {
+  font-size: 15px;
+  font-weight: bold;
+  color: var(--verde);
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.field {
+  margin-bottom: 17px;
+}
+
+select, input {
+  width: 100%;
+  height: 48px;
+  border: 1px solid var(--borde);
+  border-radius: 9px;
+  padding: 0 12px;
+  background: white;
+  color: var(--texto);
+  font-size: 15px;
+  outline: none;
+}
+
+select:focus, input:focus {
+  border-color: var(--verde);
+  box-shadow: 0 0 0 2px rgba(47,93,58,.10);
+}
+
+.help {
+  font-size: 11px;
+  color: var(--gris);
+  margin-top: 6px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.discount-info {
+  background: #FFF6E2;
+  border: 1px solid #F5DEAB;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.discount-info strong {
+  color: #956000;
+}
+
+.radio-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.radio-option {
+  border: 1px solid var(--borde);
+  padding: 14px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.radio-option input {
+  display: none;
+}
+
+.radio-option:has(input:checked) {
+  border: 2px solid var(--verde);
+  background: #EDF4ED;
+  color: var(--verde);
+}
+
+.result-card {
+  background: var(--verde);
+  color: white;
+  border-radius: 17px;
+  padding: 22px;
+  margin-bottom: 15px;
+}
+
+.result-card h2 {
+  font-size: 17px;
+  margin-bottom: 17px;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,.17);
+}
+
+.result-row span:last-child {
+  font-weight: bold;
+  text-align: right;
+}
+
+.result-row.discount span:last-child {
+  color: #FFD36D;
+}
+
+.total {
+  padding-top: 19px;
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.total span:first-child {
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.total strong {
+  font-size: 27px;
+  color: var(--ambar);
+  text-align: right;
+}
+
+.error {
+  display: none;
+  color: var(--rojo);
+  background: #FFF0EF;
+  padding: 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.success {
+  display: none;
+  color: var(--verde);
+  background: #EAF4EA;
+  padding: 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+button {
+  width: 100%;
+  min-height: 51px;
+  border: none;
+  border-radius: 11px;
+  background: var(--ambar);
+  color: #302300;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  filter: brightness(.96);
+}
+
+button:active {
+  transform: scale(.98);
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.footer {
+  text-align: center;
+  font-size: 11px;
+  color: var(--gris);
+  margin-top: 22px;
+  line-height: 1.6;
+}
+
+@media (max-width: 380px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .total strong {
+    font-size: 23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <header class="header">
+    <div class="tag">SABORES DEL ANDE SAC</div>
+    <h1>Cotizador de Exportación</h1>
+    <p>Calcula tus pedidos internacionales de snacks andinos de forma rápida y sencilla.</p>
+  </header>
+
+  <div class="card">
+    <div class="section-title">01. Selección de producto</div>
+
+    <div class="field">
+      <label for="producto">Producto</label>
+      <select id="producto">
+        <option value="aguaymanto">Aguaymanto 100 g</option>
+        <option value="trail">Trail mix 150 g</option>
+        <option value="quinua">Quinua pop 80 g</option>
+      </select>
+      <div class="help" id="precioProducto">
+        USD 52.80 por caja de 24 unidades
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="cajas">Cantidad de cajas</label>
+      <input type="number" id="cajas" value="10"
+        min="10" step="1" inputmode="numeric">
+      <div class="help">Pedido mínimo: 10 cajas enteras.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">02. Destino y modalidad</div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="destino">País de destino</label>
+        <select id="destino">
+          <option value="chile">Chile</option>
+          <option value="mexico">México</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="modalidad">Modalidad</label>
+        <select id="modalidad">
+          <option value="FOB">FOB</option>
+          <option value="CFR">CFR</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="documentos">Gastos de documentos (USD)</label>
+      <input type="number" id="documentos" value="25"
+        min="0" step="0.01" inputmode="decimal">
+      <div class="help">Valor predeterminado: USD 25.00</div>
+    </div>
+
+    <div class="discount-info">
+      <strong>Beneficio por volumen</strong><br>
+      Obtén un descuento del 5 % en el subtotal de productos
+      a partir de 50 cajas.
+    </div>
+  </div>
+
+  <div id="error" class="error" role="alert"></div>
+
+  <div class="result-card">
+    <h2>Resumen de cotización</h2>
+
+    <div class="result-row">
+      <span>Producto</span>
+      <span id="resProducto">Aguaymanto 100 g</span>
+    </div>
+
+    <div class="result-row">
+      <span>Cantidad</span>
+      <span id="resCantidad">10 cajas</span>
+    </div>
+
+    <div class="result-row">
+      <span>Subtotal productos</span>
+      <span id="subtotal">USD 528.00</span>
+    </div>
+
+    <div class="result-row discount">
+      <span>Descuento (5 %)</span>
+      <span id="descuento">USD 0.00</span>
+    </div>
+
+    <div class="result-row">
+      <span>Flete internacional</span>
+      <span id="flete">USD 0.00</span>
+    </div>
+
+    <div class="result-row">
+      <span>Gastos documentarios</span>
+      <span id="resDocumentos">USD 25.00</span>
+    </div>
+
+    <div class="total">
+      <span>TOTAL USD</span>
+      <strong id="total">528.00</strong>
+    </div>
+  </div>
+
+  <button id="copiar" type="button">
+    Copiar cotización para WhatsApp
+  </button>
+
+  <div id="success" class="success" role="status">
+    ¡Cotización copiada! Ya puedes pegarla en WhatsApp.
+  </div>
+
+  <footer class="footer">
+    Sabores del Ande SAC · Cotizador comercial<br>
+    Precios referenciales ficticios expresados en USD.<br>
+    Los valores son calculados localmente en este dispositivo.
+  </footer>
+
+</div>
+
+<script>
+"use strict";
+
+// CONFIGURACIÓN DE PRODUCTOS
+const productos = {
+  aguaymanto: {
+    nombre: "Aguaymanto 100 g",
+    precio: 52.80
+  },
+  trail: {
+    nombre: "Trail mix 150 g",
+    precio: 64.80
+  },
+  quinua: {
+    nombre: "Quinua pop 80 g",
+    precio: 43.20
+  }
+};
+
+// CONFIGURACIÓN DE FLETES
+const fletes = {
+  chile: 6.50,
+  mexico: 9.80
+};
+
+const $ = id => document.getElementById(id);
+
+const formatoUSD = valor =>
+  "USD " + valor.toFixed(2);
+
+let cotizacionActual = null;
+
+function calcular() {
+
+  const productoId = $("producto").value;
+  const cantidadTexto = $("cajas").value.trim();
+  const documentosTexto = $("documentos").value.trim();
+  const destino = $("destino").value;
+  const modalidad = $("modalidad").value;
+
+  const error = $("error");
+  const copiar = $("copiar");
+
+  error.style.display = "none";
+  $("success").style.display = "none";
+
+  // VALIDACIONES
+  if (cantidadTexto === "") {
+    mostrarError("Ingresa el número de cajas.");
+    return false;
+  }
+
+  const cantidad = Number(cantidadTexto);
+
+  if (!Number.isSafeInteger(cantidad)) {
+    mostrarError("La cantidad de cajas debe ser un número entero.");
+    return false;
+  }
+
+  if (cantidad < 10) {
+    mostrarError("El pedido mínimo es de 10 cajas.");
+    return false;
+  }
+
+  if (documentosTexto === "") {
+    mostrarError("Ingresa los gastos de documentos.");
+    return false;
+  }
+
+  const documentos = Number(documentosTexto);
+
+  if (!Number.isFinite(documentos) || documentos < 0) {
+    mostrarError("Los gastos de documentos deben ser un importe válido mayor o igual a cero.");
+    return false;
+  }
+
+  if (!productos[productoId] || !fletes[destino]) {
+    mostrarError("Selecciona un producto y destino válidos.");
+    return false;
+  }
+
+  if (!["FOB", "CFR"].includes(modalidad)) {
+    mostrarError("Selecciona una modalidad válida.");
+    return false;
+  }
+
+  if (!Number.isFinite(documentos * 100)) {
+    mostrarError("El importe de documentos es demasiado grande.");
+    return false;
+  }
+
+  // CÁLCULO DE COTIZACIÓN
+  const producto = productos[productoId];
+
+  const subtotal = producto.precio * cantidad;
+
+  const descuento = cantidad >= 50
+    ? subtotal * 0.05
+    : 0;
+
+  const flete = modalidad === "CFR"
+    ? fletes[destino] * cantidad
+    : 0;
+
+  const total = subtotal - descuento + flete + documentos;
+
+  const datos = {
+    producto: producto.nombre,
+    precio: producto.precio,
+    cantidad,
+    destino: destino === "chile" ? "Chile" : "México",
+    modalidad,
+    subtotal,
+    descuento,
+    flete,
+    documentos,
+    total
+  };
+
+  // ACTUALIZAR INTERFAZ
+  $("precioProducto").textContent =
+    formatoUSD(producto.precio) + " por caja de 24 unidades";
+
+  $("resProducto").textContent = producto.nombre;
+  $("resCantidad").textContent = cantidad + " cajas";
+
+  $("subtotal").textContent = formatoUSD(subtotal);
+  $("descuento").textContent = "-" + formatoUSD(descuento);
+  $("flete").textContent = formatoUSD(flete);
+  $("resDocumentos").textContent = formatoUSD(documentos);
+  $("total").textContent = total.toFixed(2);
+
+  cotizacionActual = datos;
+  copiar.disabled = false;
+
+  return true;
+}
+
+function mostrarError(mensaje) {
+  $("error").textContent = mensaje;
+  $("error").style.display = "block";
+
+  $("success").style.display = "none";
+  $("total").textContent = "—";
+
+  cotizacionActual = null;
+  $("copiar").disabled = true;
+}
+
+function generarMensaje(datos) {
+
+  return `*SABORES DEL ANDE SAC*
+*COTIZACIÓN DE EXPORTACIÓN*
+
+Producto: ${datos.producto}
+Presentación: Caja de 24 unidades
+Cantidad: ${datos.cantidad} cajas
+Destino: ${datos.destino}
+Modalidad: ${datos.modalidad}
+
+*DETALLE DE COSTOS*
+Subtotal productos: ${formatoUSD(datos.subtotal)}
+Descuento (${datos.cantidad >= 50 ? "5%" : "0%"}): -${formatoUSD(datos.descuento)}
+Flete internacional: ${formatoUSD(datos.flete)}
+Gastos documentarios: ${formatoUSD(datos.documentos)}
+
+*TOTAL: ${formatoUSD(datos.total)}*
+
+Gracias por confiar en Sabores del Ande SAC.
+Precios referenciales ficticios.`;
+}
+
+// ACTUALIZACIÓN AUTOMÁTICA
+[
+  "producto",
+  "cajas",
+  "destino",
+  "modalidad",
+  "documentos"
+].forEach(id => {
+  $(id).addEventListener("input", calcular);
+  $(id).addEventListener("change", calcular);
+});
+
+// COPIAR PARA WHATSAPP
+$("copiar").addEventListener("click", async () => {
+
+  if (!cotizacionActual) {
+    return;
+  }
+
+  const mensaje = generarMensaje(cotizacionActual);
+
+  try {
+
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(mensaje);
+    } else {
+      const textarea = document.createElement("textarea");
+      textarea.value = mensaje;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      const copiado = document.execCommand("copy");
+      textarea.remove();
+
+      if (!copiado) {
+        throw new Error("No se pudo copiar el texto.");
+      }
+    }
+
+    $("success").textContent =
+      "¡Cotización copiada! Ya puedes pegarla en WhatsApp.";
+
+    $("success").style.display = "block";
+
+  } catch (e) {
+
+    $("success").textContent =
+      "No se pudo copiar automáticamente. Intenta abrir el archivo desde un navegador compatible.";
+
+    $("success").style.display = "block";
+  }
+});
+
+// PRIMER CÁLCULO
+calcular();
+
+</script>
+
+</body>
+</html>
